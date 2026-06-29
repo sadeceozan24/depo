@@ -1,0 +1,136 @@
+<%- include('layout/header') %>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+    <div class="bubble bubble-4"></div>
+    <div class="wave-container">
+      <div class="wave wave-1"></div>
+      <div class="wave wave-2"></div>
+    </div>
+  </div>
+  <div class="container hero-content">
+    <h1><%= settings.hero_title %></h1>
+    <p><%= settings.hero_subtitle %></p>
+    <div class="hero-actions">
+      <a href="/urunler" class="btn btn-primary">Ürünleri Gör</a>
+      <a href="/iletisim" class="btn btn-outline">Bize Ulaşın</a>
+    </div>
+  </div>
+</section>
+
+<section class="features section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Neden Bizi Tercih Etmelisiniz?</h2>
+      <p>Müşterilerimize sunduğumuz değer ve güvenceler</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Sertifikalı Ürünler</h3>
+        <p>TSE ve CE belgeli, uluslararası standartlara uygun arıtma sistemleri sunuyoruz.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <h3>7/24 Destek</h3>
+        <p>Günün her saati teknik destek ekibimize WhatsApp veya telefon ile ulaşabilirsiniz.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔧</div>
+        <h3>Ücretsiz Montaj</h3>
+        <p>Uzman ekibimiz cihazınızı evinize kadar gelip sorunsuz biçimde kurar.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>2 Yıl Garanti</h3>
+        <p>Tüm ürünlerimizde 2 yıl tam garanti. Arızalarda kapınıza kadar servis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-products section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <h2>Öne Çıkan Ürünlerimiz</h2>
+      <p>En çok tercih edilen su arıtma sistemleri</p>
+    </div>
+    <div class="products-grid">
+      <% products.forEach(function(product) { %>
+      <div class="product-card">
+        <div class="product-img">
+          <% if (product.image) { %>
+            <img src="<%= product.image %>" alt="<%= product.name %>">
+          <% } else { %>
+            <div class="product-img-placeholder">💧</div>
+          <% } %>
+          <span class="product-category"><%= product.category %></span>
+        </div>
+        <div class="product-body">
+          <h3><%= product.name %></h3>
+          <p><%= product.description ? product.description.substring(0, 100) + (product.description.length > 100 ? '...' : '') : '' %></p>
+          <div class="product-footer">
+            <span class="price"><%= Number(product.price).toLocaleString('tr-TR', {minimumFractionDigits: 2}) %> ₺</span>
+            <a href="https://wa.me/<%= settings.whatsapp_number %>?text=<%= encodeURIComponent(product.whatsapp_message || 'Merhaba, ' + product.name + ' ürünü hakkında bilgi almak istiyorum.') %>" target="_blank" class="btn btn-wa btn-sm">
+              WhatsApp ile Sipariş
+            </a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <div class="section-cta">
+      <a href="/urunler" class="btn btn-primary">Tüm Ürünleri Gör</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Müşterilerimiz Ne Diyor?</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"AquaPure Pro'yu taktırdım, su kalitesi inanılmaz değişti. Montaj ekibi çok profesyoneldi, her şeyi anlattılar."</p>
+        <div class="testimonial-author">
+          <strong>Ayşe Kaya</strong>
+          <span>İstanbul, Kadıköy</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"İş yerimiz için endüstriyel sistem aldık. Kurulum sonrası teknik destek de mükemmel. Kesinlikle tavsiye ederim."</p>
+        <div class="testimonial-author">
+          <strong>Mehmet Demir</strong>
+          <span>Ankara, Çankaya</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Fiyat/performans açısından sektörün en iyisi. Filtre değişimini de kapıma kadar getirip yapıyorlar. Harika hizmet!"</p>
+        <div class="testimonial-author">
+          <strong>Fatma Yılmaz</strong>
+          <span>İzmir, Bornova</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Hemen Bilgi Alın</h2>
+    <p>WhatsApp üzerinden anında yanıt alın. Ücretsiz su analizi için bize yazın!</p>
+    <a href="https://wa.me/<%= settings.whatsapp_number %>?text=Merhaba%2C%20su%20ar%C4%B1tma%20sistemi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn btn-wa btn-lg">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5a.5.5 0 0 0 .614.614l5.638-1.476A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.67-.523-5.188-1.432l-.372-.22-3.855 1.01 1.03-3.762-.242-.388A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp'tan Şimdi Yazın
+    </a>
+  </div>
+</section>
+
+<%- include('layout/footer') %>

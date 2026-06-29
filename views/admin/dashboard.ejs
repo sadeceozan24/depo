@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <%- include('../layout/admin-nav') %>
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1>Dashboard</h1>
+    </div>
+
+    <div class="stats-cards">
+      <div class="stat-card-admin blue">
+        <div class="sc-icon">📦</div>
+        <div class="sc-info">
+          <div class="sc-num"><%= totalProducts %></div>
+          <div class="sc-label">Toplam Ürün</div>
+        </div>
+      </div>
+      <div class="stat-card-admin green">
+        <div class="sc-icon">✅</div>
+        <div class="sc-info">
+          <div class="sc-num"><%= activeProducts %></div>
+          <div class="sc-label">Aktif Ürün</div>
+        </div>
+      </div>
+      <div class="stat-card-admin orange">
+        <div class="sc-icon">✉️</div>
+        <div class="sc-info">
+          <div class="sc-num"><%= totalMessages %></div>
+          <div class="sc-label">Toplam Mesaj</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <a href="/admin/products/add" class="btn-admin btn-primary-admin">+ Yeni Ürün Ekle</a>
+      <a href="/admin/products" class="btn-admin btn-secondary-admin">Ürünleri Listele</a>
+      <a href="/admin/messages" class="btn-admin btn-secondary-admin">Mesajları Gör</a>
+    </div>
+
+    <div class="recent-table">
+      <h2>Son Mesajlar</h2>
+      <% if (recentMessages.length === 0) { %>
+        <p class="empty-text">Henüz mesaj yok.</p>
+      <% } else { %>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Ad</th><th>E-posta</th><th>Telefon</th><th>Mesaj</th><th>Tarih</th></tr>
+        </thead>
+        <tbody>
+          <% recentMessages.forEach(function(msg) { %>
+          <tr>
+            <td><%= msg.name %></td>
+            <td><%= msg.email || '-' %></td>
+            <td><%= msg.phone || '-' %></td>
+            <td><%= msg.message ? msg.message.substring(0, 60) + (msg.message.length > 60 ? '...' : '') : '' %></td>
+            <td><%= new Date(msg.created_at).toLocaleDateString('tr-TR') %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

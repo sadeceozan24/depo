@@ -1,0 +1,53 @@
+<%- include('layout/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Ürünlerimiz</h1>
+    <p>Ev ve işyerinize özel su arıtma çözümleri</p>
+  </div>
+</section>
+
+<section class="products-page section">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Tümü</button>
+      <button class="filter-btn" data-filter="Ev Tipi">Ev Tipi</button>
+      <button class="filter-btn" data-filter="Endüstriyel">Endüstriyel</button>
+      <button class="filter-btn" data-filter="Arıtma Filtresi">Arıtma Filtresi</button>
+      <button class="filter-btn" data-filter="Yedek Parça">Yedek Parça</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <% products.forEach(function(product) { %>
+      <div class="product-card" data-category="<%= product.category %>">
+        <div class="product-img">
+          <% if (product.image) { %>
+            <img src="<%= product.image %>" alt="<%= product.name %>">
+          <% } else { %>
+            <div class="product-img-placeholder">💧</div>
+          <% } %>
+          <span class="product-category"><%= product.category %></span>
+        </div>
+        <div class="product-body">
+          <h3><%= product.name %></h3>
+          <p><%= product.description || '' %></p>
+          <div class="product-footer">
+            <span class="price"><%= Number(product.price).toLocaleString('tr-TR', {minimumFractionDigits: 2}) %> ₺</span>
+            <a href="https://wa.me/<%= settings.whatsapp_number %>?text=<%= encodeURIComponent(product.whatsapp_message || 'Merhaba, ' + product.name + ' ürünü hakkında bilgi almak istiyorum.') %>" target="_blank" class="btn btn-wa btn-sm">
+              WhatsApp ile Sipariş
+            </a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <p>Henüz ürün bulunmamaktadır.</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('layout/footer') %>

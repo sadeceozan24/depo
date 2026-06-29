@@ -1,0 +1,4 @@
+node_modules/
+site.db
+public/uploads/*
+!public/uploads/.gitkeep

@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon">💧</span><span class="logo-text"><%= settings.company_name %></span></div>
+        <p>Temiz ve sağlıklı su için güvenilir çözüm ortağınız. Kaliteli ürünler, uzman montaj, kesintisiz destek.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Hızlı Bağlantılar</h4>
+        <ul>
+          <li><a href="/">Ana Sayfa</a></li>
+          <li><a href="/urunler">Ürünlerimiz</a></li>
+          <li><a href="/hizmetler">Hizmetlerimiz</a></li>
+          <li><a href="/hakkimizda">Hakkımızda</a></li>
+          <li><a href="/iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>İletişim Bilgileri</h4>
+        <p>📍 <%= settings.company_address %></p>
+        <p>📞 <%= settings.company_phone %></p>
+        <p>✉️ <%= settings.company_email %></p>
+        <a href="https://wa.me/<%= settings.whatsapp_number %>" target="_blank" class="btn btn-wa">
+          WhatsApp'tan Yazın
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <%= new Date().getFullYear() %> <%= settings.company_name %>. Tüm hakları saklıdır.</p>
+    </div>
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

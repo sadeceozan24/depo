@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürünler | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <%- include('../layout/admin-nav') %>
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1>Ürünler</h1>
+      <a href="/admin/products/add" class="btn-admin btn-primary-admin">+ Yeni Ürün</a>
+    </div>
+
+    <% if (products.length === 0) { %>
+      <p class="empty-text">Henüz ürün eklenmemiş.</p>
+    <% } else { %>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Görsel</th>
+          <th>Ürün Adı</th>
+          <th>Kategori</th>
+          <th>Fiyat</th>
+          <th>Durum</th>
+          <th>İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(function(p) { %>
+        <tr>
+          <td>
+            <% if (p.image) { %>
+              <img src="<%= p.image %>" alt="<%= p.name %>" class="table-thumb">
+            <% } else { %>
+              <div class="table-thumb-placeholder">💧</div>
+            <% } %>
+          </td>
+          <td><strong><%= p.name %></strong></td>
+          <td><span class="badge"><%= p.category %></span></td>
+          <td><%= Number(p.price).toLocaleString('tr-TR', {minimumFractionDigits: 2}) %> ₺</td>
+          <td>
+            <span class="status-badge <%= p.is_active ? 'active' : 'inactive' %>">
+              <%= p.is_active ? 'Aktif' : 'Pasif' %>
+            </span>
+          </td>
+          <td class="actions">
+            <a href="/admin/products/edit/<%= p.id %>" class="btn-admin btn-sm-admin btn-secondary-admin">Düzenle</a>
+            <form action="/admin/products/delete/<%= p.id %>" method="POST" style="display:inline" onsubmit="return confirm('Bu ürünü silmek istediğinizden emin misiniz?')">
+              <button type="submit" class="btn-admin btn-sm-admin btn-danger-admin">Sil</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </main>
+</body>
+</html>

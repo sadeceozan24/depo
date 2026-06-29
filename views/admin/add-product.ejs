@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni Ürün Ekle | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <%- include('../layout/admin-nav') %>
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1>Yeni Ürün Ekle</h1>
+      <a href="/admin/products" class="btn-admin btn-secondary-admin">← Geri</a>
+    </div>
+
+    <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/admin/products/add" method="POST" enctype="multipart/form-data" class="admin-form">
+      <div class="form-group">
+        <label>Ürün Adı *</label>
+        <input type="text" name="name" required placeholder="Ürün adını girin">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kategori</label>
+          <select name="category">
+            <option value="Ev Tipi">Ev Tipi</option>
+            <option value="Endüstriyel">Endüstriyel</option>
+            <option value="Arıtma Filtresi">Arıtma Filtresi</option>
+            <option value="Yedek Parça">Yedek Parça</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fiyat (₺) *</label>
+          <input type="number" name="price" required min="0" step="0.01" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Açıklama</label>
+        <textarea name="description" rows="4" placeholder="Ürün açıklaması..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Mesajı</label>
+        <textarea name="whatsapp_message" rows="3" placeholder="Merhaba, bu ürün hakkında bilgi almak istiyorum."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Ürün Görseli (JPG, PNG, WEBP — max 5MB)</label>
+        <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+      </div>
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" name="is_active" value="1" checked>
+          Aktif (sitede görünsün)
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-admin btn-primary-admin">Kaydet</button>
+        <a href="/admin/products" class="btn-admin btn-secondary-admin">İptal</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

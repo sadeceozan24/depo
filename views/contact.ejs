@@ -1,0 +1,93 @@
+<%- include('layout/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>İletişim</h1>
+    <p>Sorularınız için bize ulaşın</p>
+  </div>
+</section>
+
+<section class="contact-page section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form-wrap">
+        <h2>Mesaj Gönderin</h2>
+
+        <% if (success) { %>
+        <div class="alert alert-success">
+          ✅ Mesajınız başarıyla alındı! En kısa sürede size dönüş yapacağız.
+        </div>
+        <% } %>
+
+        <% if (error) { %>
+        <div class="alert alert-error">
+          ❌ <%= error %>
+        </div>
+        <% } %>
+
+        <form action="/iletisim" method="POST" class="contact-form">
+          <div class="form-group">
+            <label for="name">Ad Soyad *</label>
+            <input type="text" id="name" name="name" required placeholder="Adınız ve soyadınız">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">E-posta</label>
+              <input type="email" id="email" name="email" placeholder="ornek@email.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon</label>
+              <input type="tel" id="phone" name="phone" placeholder="0532 000 00 00">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Mesajınız *</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Mesajınızı buraya yazın..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Mesaj Gönder</button>
+        </form>
+      </div>
+
+      <div class="contact-info-wrap">
+        <h2>İletişim Bilgileri</h2>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <strong>Adres</strong>
+              <p><%= settings.company_address %></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <strong>Telefon</strong>
+              <p><a href="tel:<%= settings.company_phone %>"><%= settings.company_phone %></a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <strong>E-posta</strong>
+              <p><a href="mailto:<%= settings.company_email %>"><%= settings.company_email %></a></p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/<%= settings.whatsapp_number %>?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" class="btn btn-wa btn-lg btn-full" style="margin-top:2rem;">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.5a.5.5 0 0 0 .614.614l5.638-1.476A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.67-.523-5.188-1.432l-.372-.22-3.855 1.01 1.03-3.762-.242-.388A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          WhatsApp'tan Şimdi Yazın
+        </a>
+
+        <div class="map-placeholder">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96652.27483960418!2d28.88151937421878!3d41.005496835210634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7650656bd63%3A0x8f0b9d9a1a4d8b53!2sŞişli%2Fİstanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+            width="100%" height="250" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('layout/footer') %>
