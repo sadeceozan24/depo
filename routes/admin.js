@@ -6,8 +6,11 @@ const fs = require('fs');
 const db = require('../database');
 const requireAdmin = require('../middleware/auth');
 
+const uploadsDir = path.join(__dirname, '../public/uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
+
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, path.join(__dirname, '../public/uploads')),
+  destination: (req, file, cb) => cb(null, uploadsDir),
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     cb(null, Date.now() + ext);
@@ -21,6 +24,12 @@ const upload = multer({
     if (allowed.includes(path.extname(file.originalname).toLowerCase())) cb(null, true);
     else cb(new Error('Sadece JPG, PNG ve WEBP dosyaları yüklenebilir.'));
   }
+});
+
+// Root redirect
+router.get('/', (req, res) => {
+  if (req.session && req.session.admin) return res.redirect('/admin/dashboard');
+  res.redirect('/admin/login');
 });
 
 // Login
